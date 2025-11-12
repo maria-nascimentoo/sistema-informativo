@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pagamento - Aliança Suprema</title>
+<link rel="icon" href="cartao-de-credito.png" type="image/png">
+<style>
+  body { font-family: 'Poppins', sans-serif; background:#f5f5f5; margin:0; display:flex; justify-content:center; padding:30px 10px;}
+  .container { background:#fff; border-radius:15px; max-width:500px; width:100%; padding:30px; box-shadow:0 4px 15px rgba(0,0,0,0.15);}
+  h2 { text-align:center; color:#d91a1a; margin-bottom:20px;}
+  .resumo { background:#fdf0f0; border:2px solid #d91a1a; border-radius:12px; padding:15px; margin-bottom:20px; text-align:center;}
+  .resumo h3 { color:#d91a1a; margin-bottom:8px;}
+  .formas { display:flex; gap:10px; margin-bottom:20px;}
+  .forma { flex:1; padding:12px 0; text-align:center; border:2px solid #d91a1a; border-radius:12px; cursor:pointer; font-weight:500; transition:.3s;}
+  .forma:hover { background:#fceaea; }
+  .forma.ativa { background:#d91a1a; color:white; }
+
+  .formulario { display:none; margin-top:15px; }
+  .formulario label { display:block; margin-top:12px; font-size:14px; color:#555; }
+  .formulario input { width:100%; padding:10px; margin-top:5px; border-radius:8px; border:1px solid #ccc; font-size:14px; }
+
+  .botao-finalizar { display:block; width:100%; padding:15px; margin-top:20px; background:#d91a1a; color:white; border-radius:50px; text-align:center; font-size:16px; font-weight:bold; text-decoration:none; transition:.3s;}
+  .botao-finalizar:hover { background:#b31515; }
+
+  .pix img { width:200px; display:block; margin:10px auto; }
+
+  @media(max-width:480px){ .formas { flex-direction:column; } }
+</style>
+</head>
+<body>
+<div class="container">
+  <h2>Pagamento</h2>
+
+  <!-- Resumo do Plano -->
+  <div class="resumo">
+    <h3 id="nome-plano">Carregando...</h3>
+    <p id="preco-plano"></p>
+  </div>
+
+  <!-- Escolha de forma de pagamento -->
+  <div class="formas">
+    <div id="cartao" class="forma">Cartão de Crédito</div>
+    <div id="debito" class="forma">Débito</div>
+    <div id="pix" class="forma">PIX</div>
+  </div>
+
+  <!-- Formulário Cartão -->
+  <div id="form-cartao" class="formulario">
+    <label>Nome no Cartão</label>
+    <input type="text" placeholder="Nome completo">
+    <label>Número do Cartão</label>
+    <input type="text" placeholder="0000 0000 0000 0000">
+    <label>Validade</label>
+    <input type="text" placeholder="MM/AA">
+    <label>CVV</label>
+    <input type="text" placeholder="123">
+    <a href="#" class="botao-finalizar">Finalizar Pagamento</a>
+  </div>
+
+  <!-- Formulário Débito -->
+  <div id="form-debito" class="formulario">
+    <label>Banco</label>
+    <input type="text" placeholder="Nome do Banco">
+    <label>Agência</label>
+    <input type="text" placeholder="0000">
+    <label>Conta</label>
+    <input type="text" placeholder="000000-0">
+    <a href="#" class="botao-finalizar">Finalizar Pagamento</a>
+  </div>
+
+  <!-- Formulário PIX -->
+  <div id="form-pix" class="formulario pix">
+    <p>Escaneie o QR Code abaixo ou use a chave PIX:</p>
+    <img src="qr-code.png" alt="PIX QR Code">
+    <p>Chave PIX: pagamentos@aliancasuprema.com.br</p>
+    <a href="#" class="botao-finalizar">Finalizar Pagamento</a>
+  </div>
+</div>
+
+<script>
+  // Lê o plano da URL
+  const params = new URLSearchParams(window.location.search);
+  const plano = params.get('plano');
+  const nomePlanoEl = document.getElementById('nome-plano');
+  const precoPlanoEl = document.getElementById('preco-plano');
+  switch(plano){
+    case 'mensal': nomePlanoEl.textContent='Plano Mensal'; precoPlanoEl.textContent='R$ 24,90/mês'; break;
+    case 'trimestral': nomePlanoEl.textContent='Plano Trimestral'; precoPlanoEl.textContent='R$ 64,90/trimestre'; break;
+    case 'semestral': nomePlanoEl.textContent='Plano Semestral'; precoPlanoEl.textContent='R$ 119,90/semestre'; break;
+    case 'anual': nomePlanoEl.textContent='Plano Anual'; precoPlanoEl.textContent='R$ 199,90/ano'; break;
+    default: nomePlanoEl.textContent='Plano não selecionado'; precoPlanoEl.textContent='';
+  }
+
+  // Seleção de forma de pagamento
+  const cartao=document.getElementById('cartao');
+  const debito=document.getElementById('debito');
+  const pix=document.getElementById('pix');
+  const formCartao=document.getElementById('form-cartao');
+  const formDebito=document.getElementById('form-debito');
+  const formPix=document.getElementById('form-pix');
+
+  function resetForms(){ formCartao.style.display='none'; formDebito.style.display='none'; formPix.style.display='none'; cartao.classList.remove('ativa'); debito.classList.remove('ativa'); pix.classList.remove('ativa'); }
+
+  cartao.addEventListener('click', ()=>{ resetForms(); cartao.classList.add('ativa'); formCartao.style.display='block'; });
+  debito.addEventListener('click', ()=>{ resetForms(); debito.classList.add('ativa'); formDebito.style.display='block'; });
+  pix.addEventListener('click', ()=>{ resetForms(); pix.classList.add('ativa'); formPix.style.display='block'; });
+</script>
+</body>
+</html>

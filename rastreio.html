@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rastreie seu Pedido - Loja Oficial</title>
+<link rel="icon" href="logo.png" type="image/png">
+<style>
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: #fff;
+  color: #111;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 30px;
+  background: #fff;
+  border-bottom: 3px solid #e60023;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.logo {
+  font-size: 22px;
+  font-weight: bold;
+  color: #111;
+}
+
+a {
+  text-decoration: none;
+  color: #111;
+}
+
+main {
+  max-width: 600px;
+  margin: 80px auto;
+  text-align: center;
+  padding: 40px 20px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+h1 {
+  font-size: 26px;
+  margin-bottom: 20px;
+}
+
+input {
+  width: 80%;
+  padding: 12px;
+  border: 1px solid #e60023;
+  border-radius: 6px;
+  font-size: 16px;
+  outline: none;
+}
+
+button {
+  background: #e60023;
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 16px;
+  margin-top: 15px;
+  transition: 0.3s;
+}
+
+button:hover {
+  background: #b5001c;
+}
+
+.status-box {
+  margin-top: 30px;
+  padding: 20px;
+  background: #f8f8f8;
+  border-radius: 10px;
+  display: none;
+  border: 1px solid #ddd;
+}
+
+.status-title {
+  font-weight: bold;
+  color: #e60023;
+  margin-bottom: 10px;
+}
+
+footer {
+  background: #fff;
+  text-align: center;
+  padding: 20px;
+  font-size: 14px;
+  border-top: 1px solid #eee;
+  color: #555;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo"><a href="index.html">Loja Oficial</a></div>
+</header>
+
+<main>
+  <h1>📦 Rastreie seu Pedido</h1>
+  <p>Digite o código de rastreio recebido por e-mail ou SMS:</p>
+  <input type="text" id="codigo" placeholder="Ex: BR123456789SP">
+  <br>
+  <button onclick="rastrear()">Rastrear Pedido</button>
+
+  <div class="status-box" id="statusBox">
+    <div class="status-title">Status do Pedido:</div>
+    <p id="statusText"></p>
+  </div>
+</main>
+
+<footer>
+  © 2025 Loja Oficial — Todos os direitos reservados.
+</footer>
+
+<script>
+function rastrear() {
+  const codigo = document.getElementById('codigo').value.trim();
+  const statusBox = document.getElementById('statusBox');
+  const statusText = document.getElementById('statusText');
+
+  if (codigo === "") {
+    alert("Por favor, insira um código de rastreio válido!");
+    return;
+  }
+
+  // Simulação de status
+  const status = [
+    "📦 Pedido recebido e em separação.",
+    "🚚 Pedido em trânsito para o centro de distribuição.",
+    "📍 Pedido saiu para entrega.",
+    "✅ Pedido entregue com sucesso!"
+  ];
+
+  const randomStatus = status[Math.floor(Math.random() * status.length)];
+
+  statusBox.style.display = "block";
+  statusText.textContent = randomStatus;
+}
+</script>
+
+</body>
+</html>

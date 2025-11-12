@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aliança Suprema - Painel do Piloto</title>
+<link rel="icon" href="sport-car.png" type="image/png">
+<style>
+body { margin:0; font-family:'Poppins',sans-serif; background:#111; color:#fff; }
+header { background:#900; padding:20px; text-align:center; }
+nav { background:#000; display:flex; justify-content:center; gap:20px; padding:15px; }
+nav a { color:white; text-decoration:none; font-weight:bold; }
+nav a:hover { color:#f00; }
+section { padding:20px; display:none; }
+#inicio { display:block; text-align:center; }
+input, button, select { padding:10px; border-radius:5px; border:none; }
+button { background:#e00; color:#fff; font-weight:bold; cursor:pointer; }
+button:hover { background:#b00; }
+.card { background:#222; padding:20px; border-radius:10px; margin:10px auto; width:80%; text-align:center; box-shadow:0 0 10px rgba(255,0,0,0.3); }
+.calc-container, .car-configurator { display:flex; flex-direction:column; align-items:center; justify-content:center; background:#222; padding:30px; border-radius:15px; width:300px; margin:0 auto; box-shadow:0 0 15px rgba(255,0,0,0.3); }
+.calc-container input { width:100%; text-align:center; }
+.calc-container button { margin-top:10px; }
+.car-display { position:relative; width:300px; height:150px; margin-bottom:15px; }
+.car-display img { position:absolute; top:0; left:0; width:100%; height:100%; border-radius:10px; }
+.car-base { transition: filter 0.3s ease; }
+.controls { width:100%; text-align:center; }
+.controls select { width:70%; padding:5px; margin:5px 0; border-radius:5px; border:none; text-align:center; }
+#desempenho .card-info { text-align:left; line-height:1.6; }
+</style>
+</head>
+<body onload="verificarLogin()">
+
+<header>
+  <h1>🏎️ Aliança Suprema - Painel do Piloto</h1>
+</header>
+
+<nav>
+  <a href="#" onclick="mostrar('inicio')">Início</a>
+  <a href="#" onclick="mostrar('calculadora')">Calculadora de Gasolina</a>
+  <a href="#" onclick="mostrar('personalizacao')">Personalize seu Carro</a>
+  <a href="#" onclick="mostrar('desempenho')">Seu Desempenho</a>
+  <a href="#" onclick="mostrar('individuais')">Corridas Individuais</a>
+  <a href="#" onclick="mostrar('equipe')">Corridas em Equipe</a>
+</nav>
+
+<section id="inicio">
+  <h2>Bem-vindo ao Painel, Piloto!</h2>
+  <p>Escolha uma opção no menu acima para começar.</p>
+</section>
+
+<section id="calculadora">
+  <h2>Calculadora de Gasolina</h2>
+  <div class="calc-container">
+    <label>Nome do Piloto:</label><br>
+    <input type="text" id="nomePiloto" placeholder="Digite seu nome"><br><br>
+    <label>Número de Voltas:</label><br>
+    <input type="number" id="voltas" placeholder="Ex: 20"><br><br>
+    <button onclick="calcularGasolina()">Calcular</button>
+    <p id="resultado"></p>
+  </div>
+</section>
+
+<section id="personalizacao">
+  <h2>Personalize seu Carro</h2>
+  <div class="car-configurator">
+    <div class="car-display">
+      <img src="carro_base_sedan.png" class="car-base" id="carBase">
+      <img src="adesivo_none.png" class="car-adesivo" id="carAdesivo">
+    </div>
+    <div class="controls">
+      <label>Modelo do Carro:</label>
+      <select id="modeloCarro" onchange="atualizarCarro()">
+        <option value="sedan">Sedan</option>
+        <option value="sport">Esportivo</option>
+        <option value="suv">SUV</option>
+      </select><br><br>
+      <label>Cor do Carro:</label>
+      <select id="corCarro" onchange="atualizarCarro()">
+        <option value="branco">Branco</option>
+        <option value="vermelho">Vermelho</option>
+        <option value="preto">Preto</option>
+        <option value="azul">Azul</option>
+      </select><br><br>
+      <label>Adesivo (Elementos da Natureza):</label>
+      <select id="adesivo" onchange="atualizarCarro()">
+        <option value="none">Nenhum</option>
+        <option value="fogo">Fogo</option>
+        <option value="agua">Água</option>
+        <option value="vento">Vento</option>
+        <option value="terra">Terra</option>
+      </select>
+    </div>
+  </div>
+</section>
+
+<section id="desempenho">
+  <h2>Seu Desempenho</h2>
+  <div class="card card-info">
+    <p><strong>Nome do Piloto:</strong> <span id="pilotoNome"></span></p>
+    <p><strong>Voltas Calculadas:</strong> <span id="voltasPiloto">0</span></p>
+    <p><strong>Gasolina Total:</strong> <span id="gasolinaTotal">0</span> litros</p>
+    <p><strong>Corridas Inscritas:</strong> <span id="corridasInscritas">Nenhuma</span></p>
+  </div>
+</section>
+
+<section id="individuais">
+  <h2>Corridas Individuais</h2>
+  <div class="card">
+    <h3>🏁 Desafio da Pista Vermelha</h3>
+    <button onclick="inscrever('Desafio da Pista Vermelha')">Inscreva-se</button>
+  </div>
+  <div class="card">
+    <h3>🏁 Velocidade Máxima</h3>
+    <button onclick="inscrever('Velocidade Máxima')">Inscreva-se</button>
+  </div>
+</section>
+
+<section id="equipe">
+  <h2>Corridas em Equipe</h2>
+  <div class="card">
+    <h3>🔥 Corrida das Lendas</h3>
+    <button onclick="inscrever('Corrida das Lendas')">Inscreva-se</button>
+  </div>
+  <div class="card">
+    <h3>🔥 Torneio Supremo</h3>
+    <button onclick="inscrever('Torneio Supremo')">Inscreva-se</button>
+  </div>
+  <div class="card">
+    <h3>🔥 Corrida Relâmpago</h3>
+    <button onclick="inscrever('Corrida Relâmpago')">Inscreva-se</button>
+  </div>
+  <div class="card">
+    <h3>🔥 Campeonato Final</h3>
+    <button onclick="inscrever('Campeonato Final')">Inscreva-se</button>
+  </div>
+</section>
+
+<script>
+// ===== Login =====
+function verificarLogin() {
+  const usuario = localStorage.getItem("usuario");
+  if (!usuario) { window.location.href = "login.html"; }
+  else { document.getElementById("pilotoNome").innerText = usuario; atualizarDesempenho(); }
+}
+
+// ===== Navegação =====
+function mostrar(id) {
+  document.querySelectorAll("section").forEach(sec => sec.style.display = "none");
+  document.getElementById(id).style.display = "block";
+}
+
+// ===== Calculadora =====
+function calcularGasolina() {
+  const nome = document.getElementById("nomePiloto").value;
+  const voltas = parseInt(document.getElementById("voltas").value);
+  if (!nome || !voltas) { document.getElementById("resultado").innerText = "Preencha todos os campos!"; return; }
+  const consumoPorVolta = 2.5;
+  const total = (voltas * consumoPorVolta).toFixed(1);
+  document.getElementById("resultado").innerText = `${nome}, você precisará de ${total} litros de gasolina.`;
+
+  const usuario = localStorage.getItem("usuario");
+  localStorage.setItem(usuario + "_voltas", voltas);
+  localStorage.setItem(usuario + "_gasolina", total);
+  atualizarDesempenho();
+}
+
+// ===== Personalização =====
+function atualizarCarro() {
+  const modelo = document.getElementById("modeloCarro").value;
+  const cor = document.getElementById("corCarro").value;
+  const adesivo = document.getElementById("adesivo").value;
+  const carBase = document.getElementById("carBase");
+  const carAdesivo = document.getElementById("carAdesivo");
+
+  carBase.src = `carro_base_${modelo}.png`;
+  switch(cor){
+    case 'branco': carBase.style.filter='brightness(1) saturate(0)'; break;
+    case 'vermelho': carBase.style.filter='brightness(1) sepia(1) hue-rotate(-10deg) saturate(5)'; break;
+    case 'preto': carBase.style.filter='brightness(0)'; break;
+    case 'azul': carBase.style.filter='brightness(1) sepia(1) hue-rotate(180deg) saturate(5)'; break;
+  }
+  carAdesivo.src = adesivo==='none'?'adesivo_none.png':`adesivo_${adesivo}.png`;
+}
+
+// ===== Desempenho =====
+function atualizarDesempenho() {
+  const usuario = localStorage.getItem("usuario");
+  document.getElementById("pilotoNome").innerText = usuario;
+  document.getElementById("voltasPiloto").innerText = localStorage.getItem(usuario + "_voltas") || 0;
+  document.getElementById("gasolinaTotal").innerText = localStorage.getItem(usuario + "_gasolina") || 0;
+  const corridas = JSON.parse(localStorage.getItem(usuario + "_corridas")) || [];
+  document.getElementById("corridasInscritas").innerText = corridas.length ? corridas.join(", ") : "Nenhuma";
+}
+
+// ===== Inscrição =====
+function inscrever(nomeCorrida) {
+  const usuario = localStorage.getItem("usuario");
+  let corridas = JSON.parse(localStorage.getItem(usuario + "_corridas")) || [];
+  if (!corridas.includes(nomeCorrida)) {
+    corridas.push(nomeCorrida);
+    localStorage.setItem(usuario + "_corridas", JSON.stringify(corridas));
+    atualizarDesempenho();
+  }
+}
+</script>
+
+</body>
+</html>

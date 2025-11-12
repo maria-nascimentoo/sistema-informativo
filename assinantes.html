@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Assinantes</title>
+  <link rel="icon" href="vip.png" type="image/png">
+  <style>
+    /* === ESTILO GERAL === */
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background-color: #f5f5f5;
+      color: #333;
+    }
+    header {
+      background-color: #d91a1a;
+      color: white;
+      padding: 20px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    header h1 { font-size: 22px; margin: 0; letter-spacing: 1px; }
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin-left: 20px;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+    nav a:hover { color: #ffbebe; }
+
+    /* === SEÇÃO HERO / INÍCIO === */
+    .hero { text-align: center; padding: 70px 20px 50px; background: linear-gradient(to bottom, #fff, #f8f8f8); }
+    .hero h2 { font-size: 36px; margin-bottom: 10px; color: #d91a1a; }
+    .hero p { font-size: 18px; color: #555; }
+
+    /* === CARROSSEL / CORRIDAS === */
+    .carrossel {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      overflow-x: auto;
+      scroll-behavior: smooth;
+      padding: 20px;
+    }
+    .carrossel img {
+      width: 350px;
+      height: 200px;
+      border-radius: 10px;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    /* === PLANOS / RANKING === */
+    .planos {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 30px;
+      padding: 40px 20px;
+      background-color: #f8f8f8;
+    }
+    .plano {
+      background: white;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      padding: 30px;
+      width: 280px;
+      text-align: center;
+      transition: transform 0.3s ease;
+    }
+    .plano:hover { transform: scale(1.05); }
+    .plano h3 { color: #d91a1a; margin-bottom: 10px; }
+    .plano ul {
+      list-style: none;
+      padding: 0;
+      color: #444;
+      font-size: 15px;
+      line-height: 1.8;
+      text-align: left;
+    }
+    .plano p.preco { font-size: 22px; color: #222; font-weight: bold; margin: 15px 0; }
+    .botao-assinar {
+      display: inline-block;
+      background-color: #d91a1a;
+      color: white;
+      text-decoration: none;
+      padding: 10px 30px;
+      border-radius: 50px;
+      font-size: 16px;
+      font-weight: bold;
+      transition: 0.3s;
+      margin-top: 10px;
+    }
+    .botao-assinar:hover { background-color: #b31515; }
+
+    /* === CONTATO === */
+    #contato { padding: 60px 20px; text-align: center; background-color: #fff; }
+    #contato h2 { color: #d91a1a; margin-bottom: 15px; }
+    #contato p { color: #555; font-size: 16px; }
+
+    footer { text-align: center; padding: 25px; background-color: #222; color: white; font-size: 14px; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Assinaturas</h1>
+  <nav>
+    <a href="#inicio">Início</a>
+    <a href="#ranking">Planos</a>
+    <a href="#contato">Contato</a>
+  </nav>
+</header>
+
+<!-- INÍCIO -->
+<section id="inicio" class="hero">
+  <h2>Seja um Assinante VIP</h2>
+  <p>Ganhe benefícios exclusivos, participe de eventos especiais e entre para a elite das corridas!</p>
+</section>
+
+<!-- PLANOS / RANKING -->
+<section id="ranking" class="planos">
+  <div class="plano">
+    <h3>Plano Mensal</h3>
+    <ul>
+      <li>Acesso ao Ranking VIP</li>
+      <li>Participação em corridas especiais</li>
+      <li>Descontos em parceiros</li>
+      <li>Notificações de eventos e novidades</li>
+    </ul>
+    <p class="preco">R$ 24,90/mês</p>
+    <a href="pagamento.html?plano=mensal" class="botao-assinar">Assinar Agora</a>
+  </div>
+
+  <div class="plano">
+    <h3>Plano Semestral</h3>
+    <ul>
+      <li>Todos os benefícios do Plano Mensal</li>
+      <li>Camiseta oficial da equipe</li>
+      <li>Suporte prioritário</li>
+      <li>Acesso a conteúdos exclusivos de treinos</li>
+    </ul>
+    <p class="preco">R$ 119,90/semestre</p>
+    <a href="pagamento.html?plano=semestral" class="botao-assinar">Assinar Agora</a>
+  </div>
+
+  <div class="plano">
+    <h3>Plano Anual</h3>
+    <ul>
+      <li>Acesso total + brindes premium</li>
+      <li>Convites para eventos presenciais</li>
+      <li>Participação no Ranking Master</li>
+      <li>Acesso antecipado a novas corridas</li>
+      <li>Consultoria e dicas personalizadas de treinos</li>
+    </ul>
+    <p class="preco">R$ 199,90/ano</p>
+    <a href="pagamento.html?plano=anual" class="botao-assinar">Assinar Agora</a>
+  </div>
+</section>
+
+<!-- CONTATO -->
+<section id="contato">
+  <h2>Contato</h2>
+  <p>Email: contato@aliancasuprema.com.br</p>
+  <p>Telefone: (17
+    ) 10445-3929</p>
+</section>
+
+<footer>
+  © 2025 Aliança Suprema - Todos os direitos reservados.
+</footer>
+
+</body>
+</html>

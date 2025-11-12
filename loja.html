@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Loja Oficial</title>
+<link rel="icon" href="logo.png" type="image/png">
+<style>
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: #fff;
+  color: #111;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 30px;
+  background: #fff;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.menu-icon {
+  font-size: 26px;
+  cursor: pointer;
+}
+
+.logo {
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.cart-icon {
+  cursor: pointer;
+  position: relative;
+  font-size: 22px;
+}
+
+.cart-count {
+  background: red;
+  color: #fff;
+  border-radius: 50%;
+  font-size: 12px;
+  padding: 2px 6px;
+  position: absolute;
+  top: -5px;
+  right: -10px;
+}
+
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: -250px;
+  width: 230px;
+  height: 100%;
+  background: #f8f8f8;
+  box-shadow: 2px 0 5px rgba(0,0,0,0.1);
+  padding: 60px 20px;
+  transition: left 0.3s ease;
+}
+
+.sidebar.active {
+  left: 0;
+}
+
+.sidebar a {
+  display: block;
+  text-decoration: none;
+  color: #111;
+  font-size: 16px;
+  margin-bottom: 20px;
+}
+
+section {
+  padding: 40px 20px;
+  text-align: center;
+}
+
+h2 {
+  font-size: 26px;
+  margin-bottom: 25px;
+}
+
+/* === PRODUTOS (MAIORES) === */
+.products {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 35px;
+  justify-items: center;
+}
+
+.product {
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  padding: 25px;
+  width: 90%;
+  max-width: 320px;
+  text-align: center;
+  background: #fff;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.product:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+}
+
+.product img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+button {
+  background: #111;
+  color: white;
+  border: none;
+  padding: 12px 22px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 15px;
+  transition: 0.3s;
+}
+
+button:hover {
+  background: #333;
+}
+
+.cart {
+  position: fixed;
+  top: 0;
+  right: -400px;
+  width: 350px;
+  height: 100%;
+  background: #fff;
+  box-shadow: -2px 0 5px rgba(0,0,0,0.1);
+  padding: 20px;
+  transition: right 0.3s ease;
+  z-index: 2000;
+}
+
+.cart.active {
+  right: 0;
+}
+
+.close-cart {
+  float: right;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 20px;
+}
+
+.cart h3 {
+  margin-top: 0;
+}
+
+footer {
+  background: #f8f8f8;
+  text-align: center;
+  padding: 20px;
+  font-size: 14px;
+}
+
+footer a {
+  color: #111;
+  text-decoration: none;
+  font-weight: bold;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="menu-icon" onclick="toggleSidebar()">☰</div>
+  <div class="logo">Loja Oficial</div>
+  <div class="cart-icon" onclick="toggleCart()">🛒
+    <span class="cart-count" id="cartCount">0</span>
+  </div>
+</header>
+
+<div class="sidebar" id="sidebar">
+  <a href="#mais-pedidos">Mais pedidos</a>
+  <a href="#recomendacoes">Recomendações</a>
+  <a href="#nossos-produtos">Nossos Produtos</a>
+  <a href="rastreio.html">Rastreie seu pedido</a>
+</div>
+
+<div class="cart" id="cart">
+  <span class="close-cart" onclick="toggleCart()">X</span>
+  <h3>🛒 Seu Carrinho</h3>
+  <ul id="cartItems"></ul>
+  <h4>Total: R$ <span id="cartTotal">0.00</span></h4>
+  <button onclick="checkout()">Finalizar compra</button>
+</div>
+
+<section id="banner">
+  <h2>Bem-vindo(a) à Loja Oficial</h2>
+  <p>As melhores tendências você encontra aqui!</p>
+</section>
+
+<section id="mais-pedidos">
+  <h2>🔥 Mais pedidos</h2>
+  <div class="products">
+    <div class="product">
+      <img src="jaqueta.png" alt="">
+      <h3>Jaqueta Feminina</h3>
+      <p>R$ 199,90</p>
+      <button onclick="addToCart('Jaqueta Feminina',199.90)">Adicionar</button>
+    </div>
+    <div class="product">
+      <img src="tenie.png" alt="">
+      <h3>Tênis Unissex</h3>
+      <p>R$ 249,90</p>
+      <button onclick="addToCart('Tênis Unissex',249.90)">Adicionar</button>
+    </div>
+  </div>
+</section>
+
+<section id="recomendacoes">
+  <h2>💎 Recomendações</h2>
+  <div class="products">
+    <div class="product">
+      <img src="bolsa.png" alt="">
+      <h3>Bolsa de Couro</h3>
+      <p>R$ 299,90</p>
+      <button onclick="addToCart('Bolsa de Couro',299.90)">Adicionar</button>
+    </div>
+    <div class="product">
+      <img src="relogio.png" alt="">
+      <h3>Relógio Premium</h3>
+      <p>R$ 499,90</p>
+      <button onclick="addToCart('Relógio Premium',499.90)">Adicionar</button>
+    </div>
+  </div>
+</section>
+
+<section id="nossos-produtos">
+  <h2>🛍️ Nossos Produtos</h2>
+  <div class="products">
+    <div class="product">
+      <img src="caneca.png" alt="">
+      <h3>Caneca</h3>
+      <p>R$ 89,90</p>
+      <button onclick="addToCart('Caneca',89.90)">Adicionar</button>
+    </div>
+    <div class="product">
+      <img src="boné.png" alt="">
+      <h3>Boné</h3>
+      <p>R$ 129,90</p>
+      <button onclick="addToCart('Boné',129.90)">Adicionar</button>
+    </div>
+    <div class="product">
+      <img src="chave.png" alt="">
+      <h3>Chaveiro</h3>
+      <p>R$ 159,90</p>
+      <button onclick="addToCart('Chaveiro',159.90)">Adicionar</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 Loja Oficial | <a href="rastreie_pedido.html">Rastreie seu pedido</a></p>
+</footer>
+
+<script>
+let cart = [];
+
+function toggleSidebar(){
+  document.getElementById('sidebar').classList.toggle('active');
+}
+
+function toggleCart(){
+  document.getElementById('cart').classList.toggle('active');
+}
+
+function addToCart(name, price){
+  let item = cart.find(p => p.name === name);
+  if(item){
+    item.quantity++;
+  } else {
+    cart.push({ name, price, quantity: 1 });
+  }
+  updateCart();
+}
+
+function updateCart(){
+  let cartItems = document.getElementById('cartItems');
+  let cartCount = document.getElementById('cartCount');
+  let cartTotal = document.getElementById('cartTotal');
+  cartItems.innerHTML = '';
+  let total = 0;
+
+  cart.forEach(item => {
+    let li = document.createElement('li');
+    li.innerHTML = `${item.name} (x${item.quantity}) - R$ ${(item.price * item.quantity).toFixed(2)}`;
+    cartItems.appendChild(li);
+    total += item.price * item.quantity;
+  });
+
+  cartCount.textContent = cart.reduce((a, b) => a + b.quantity, 0);
+  cartTotal.textContent = total.toFixed(2);
+}
+
+function checkout(){
+  if(cart.length === 0){
+    alert("Seu carrinho está vazio!");
+    return;
+  }
+  localStorage.setItem("carrinho", JSON.stringify(cart));
+  window.location.href = "pagamentoloja.html"; // corrigido
+}
+</script>
+</body>
+</html>

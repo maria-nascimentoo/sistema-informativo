@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login - Aliança Suprema</title>
+<link rel="icon" href="logo.png" type="image/png">
+<style>
+body {
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #000, #900);
+  color: #fff;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.container {
+  background: rgba(255,255,255,0.1);
+  padding: 40px;
+  border-radius: 15px;
+  width: 320px;
+  text-align: center;
+  box-shadow: 0 0 15px rgba(255,0,0,0.5);
+}
+input {
+  width: 100%;
+  padding: 10px;
+  margin: 10px 0;
+  border: none;
+  border-radius: 8px;
+}
+button {
+  background: #e00;
+  color: #fff;
+  border: none;
+  padding: 10px;
+  width: 100%;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+}
+button:hover {
+  background: #b00;
+}
+.toggle {
+  background: transparent;
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  text-decoration: underline;
+  margin-top: 10px;
+}
+</style>
+</head>
+<body>
+
+  <!-- LOGIN -->
+  <div class="container" id="loginContainer">
+    <h2>Login do Piloto</h2>
+    <input type="text" id="loginUser" placeholder="Usuário" required>
+    <input type="password" id="loginPass" placeholder="Senha" required>
+    <button onclick="fazerLogin()">Entrar</button>
+    <p id="msgLogin"></p>
+    <button class="toggle" onclick="mostrarCadastro()">Ainda não tem conta? Cadastre-se</button>
+  </div>
+
+  <!-- CADASTRO -->
+  <div class="container" id="cadastroContainer" style="display:none;">
+    <h2>Cadastrar Novo Piloto</h2>
+    <input type="text" id="cadUser" placeholder="Crie um usuário" required>
+    <input type="password" id="cadPass" placeholder="Crie uma senha" required>
+    <button onclick="fazerCadastro()">Cadastrar</button>
+    <p id="msgCadastro"></p>
+    <button class="toggle" onclick="mostrarLogin()">Já tem conta? Faça login</button>
+  </div>
+
+<script>
+function mostrarCadastro() {
+  document.getElementById("loginContainer").style.display = "none";
+  document.getElementById("cadastroContainer").style.display = "block";
+}
+
+function mostrarLogin() {
+  document.getElementById("cadastroContainer").style.display = "none";
+  document.getElementById("loginContainer").style.display = "block";
+}
+
+// Função para obter a lista de usuários do localStorage
+function getUsuarios() {
+  return JSON.parse(localStorage.getItem("usuarios")) || [];
+}
+
+// Função para salvar a lista de usuários
+function setUsuarios(lista) {
+  localStorage.setItem("usuarios", JSON.stringify(lista));
+}
+
+// ===== CADASTRO =====
+function fazerCadastro() {
+  const user = document.getElementById("cadUser").value.trim();
+  const pass = document.getElementById("cadPass").value.trim();
+  const msg = document.getElementById("msgCadastro");
+
+  if (!user || !pass) {
+    msg.innerText = "Preencha todos os campos!";
+    return;
+  }
+
+  let usuarios = getUsuarios();
+
+  if (usuarios.find(u => u.nome === user)) {
+    msg.innerText = "Usuário já cadastrado!";
+    return;
+  }
+
+  usuarios.push({ nome: user, senha: pass });
+  setUsuarios(usuarios);
+
+  msg.innerText = "Cadastro realizado com sucesso!";
+  document.getElementById("cadUser").value = "";
+  document.getElementById("cadPass").value = "";
+
+  setTimeout(() => {
+    mostrarLogin();
+  }, 1000);
+}
+
+// ===== LOGIN =====
+function fazerLogin() {
+  const user = document.getElementById("loginUser").value.trim();
+  const pass = document.getElementById("loginPass").value.trim();
+  const msg = document.getElementById("msgLogin");
+
+  if (!user || !pass) {
+    msg.innerText = "Preencha todos os campos!";
+    return;
+  }
+
+  let usuarios = getUsuarios();
+  let encontrado = usuarios.find(u => u.nome === user && u.senha === pass);
+
+  if (encontrado) {
+    localStorage.setItem("usuario", user);
+    window.location.href = "inicio.html";
+  } else {
+    msg.innerText = "Usuário ou senha incorretos!";
+  }
+}
+</script>
+
+</body>
+</html>
